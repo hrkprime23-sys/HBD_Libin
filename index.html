@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libin - Level 18 Unlocked</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #f8f4ea;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(69, 202, 220, 0.25), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(224, 76, 112, 0.22), transparent 28%),
+        linear-gradient(135deg, #11151c, #17110f 55%, #0d1016);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.13;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    .page {
+      width: min(1200px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 48px;
+      color: #d9caa8;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8bd17e;
+      box-shadow: 0 0 0 6px rgba(139, 209, 126, 0.15);
+      animation: pulse 1.6s infinite;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      min-height: 78vh;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: #d8b76d;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(54px, 10vw, 130px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .outline {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px #f8f4ea;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin-top: 26px;
+      color: #e2d8c8;
+      font-size: 19px;
+      line-height: 1.7;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 14px 18px;
+      color: #f8f4ea;
+      background: rgba(255, 255, 255, 0.08);
+      font: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(82, 199, 216, 0.8);
+      background: rgba(82, 199, 216, 0.16);
+    }
+
+    button:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, rgba(82, 199, 216, 0.28), rgba(217, 93, 121, 0.22));
+      border-color: rgba(82, 199, 216, 0.55);
+    }
+
+    .music-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .music-button::before {
+      content: "♪";
+      color: #d8b76d;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .portrait-wrap {
+      position: relative;
+    }
+
+    .portrait {
+      position: relative;
+      overflow: hidden;
+      min-height: 650px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      background: rgba(20, 23, 31, 0.8);
+      box-shadow: 0 38px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(82, 199, 216, 0.22), transparent 18%, transparent 75%, rgba(217, 93, 121, 0.2)),
+        linear-gradient(to top, rgba(12, 14, 18, 0.94), transparent 48%);
+      pointer-events: none;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      min-height: 650px;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: grayscale(0.15) contrast(1.08) brightness(0.92);
+    }
+
+    .nameplate {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+    }
+
+    .nameplate h2 {
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .level {
+      min-width: 95px;
+      border: 1px solid rgba(216, 183, 109, 0.5);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      background: rgba(10, 12, 16, 0.72);
+      color: #d8b76d;
+      font-family: Consolas, monospace;
+    }
+
+    .level strong {
+      display: block;
+      color: #fff6e8;
+      font-size: 34px;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .floating {
+      position: absolute;
+      z-index: 3;
+      width: 250px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: rgba(18, 21, 28, 0.82);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .floating.top {
+      top: -28px;
+      left: -34px;
+    }
+
+    .floating.bottom {
+      right: -34px;
+      bottom: 54px;
+      animation-delay: -2s;
+    }
+
+    .floating small {
+      display: block;
+      margin-bottom: 8px;
+      color: #52c7d8;
+      font-family: Consolas, monospace;
+      text-transform: uppercase;
+    }
+
+    .floating p {
+      color: #efe6d7;
+      line-height: 1.45;
+    }
+
+    .section {
+      margin-top: 72px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .section-head span {
+      color: #bdb1a0;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(22, 25, 33, 0.76);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .quest,
+    .stats,
+    .message,
+    .boss {
+      padding: 26px;
+    }
+
+    .panel-title {
+      margin-bottom: 18px;
+      color: #d8b76d;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .quest ul {
+      display: grid;
+      gap: 15px;
+      list-style: none;
+    }
+
+    .quest li {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      color: #eee4d4;
+      line-height: 1.55;
+    }
+
+    .quest b {
+      color: #52c7d8;
+      font-family: Consolas, monospace;
+    }
+
+    .stat {
+      margin-bottom: 18px;
+    }
+
+    .stat label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: #e5dac9;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .bar {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .bar i {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #52c7d8, #d8b76d, #d95d79);
+      animation: load 1.1s ease both;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      border-color: rgba(82, 199, 216, 0.5);
+      background: rgba(32, 35, 45, 0.86);
+    }
+
+    .rank {
+      display: flex;
+      justify-content: space-between;
+      color: #bdb1a0;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 34px 0 12px;
+      font-size: 24px;
+    }
+
+    .card p {
+      color: #ddd2c4;
+      line-height: 1.5;
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 18px;
+    }
+
+    .boss-core {
+      display: grid;
+      place-items: center;
+      min-height: 245px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle, rgba(217, 93, 121, 0.25), transparent 36%);
+    }
+
+    .ring {
+      display: grid;
+      place-items: center;
+      width: 145px;
+      height: 145px;
+      border: 1px solid rgba(216, 183, 109, 0.6);
+      border-radius: 50%;
+      color: #d8b76d;
+      font-family: Consolas, monospace;
+      animation: spin 12s linear infinite;
+    }
+
+    .ring span {
+      display: grid;
+      place-items: center;
+      width: 85px;
+      height: 85px;
+      border: 1px solid rgba(82, 199, 216, 0.55);
+      border-radius: 50%;
+      animation: spin 8s linear infinite reverse;
+    }
+
+    .message h2 {
+      margin-bottom: 18px;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .message p {
+      margin-bottom: 16px;
+      color: #eadfce;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .secret {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid rgba(139, 209, 126, 0.35);
+      border-radius: 8px;
+      background: rgba(139, 209, 126, 0.1);
+    }
+
+    .secret.show {
+      display: block;
+      animation: reveal 0.35s ease both;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      max-width: min(420px, calc(100% - 40px));
+      padding: 15px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 20, 27, 0.94);
+      color: #fff6e8;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      z-index: 18;
+      width: 8px;
+      height: 16px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall var(--speed) linear forwards;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.35);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    @keyframes load {
+      from {
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      to {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .grid,
+      .arena {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait {
+        min-height: 600px;
+      }
+
+      .portrait img {
+        min-height: 600px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .floating.top {
+        left: 14px;
+      }
+
+      .floating.bottom {
+        right: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 24px, 1200px);
+        padding-top: 18px;
+      }
+
+      .topbar,
+      .section-head,
+      .nameplate {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      h1 {
+        font-size: clamp(46px, 14vw, 66px);
+        line-height: 0.92;
+      }
+
+      .outline {
+        -webkit-text-stroke: 1px #f8f4ea;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .buttons {
+        display: grid;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .portrait {
+        min-height: 540px;
+      }
+
+      .portrait img {
+        min-height: 540px;
+      }
+
+      .floating {
+        position: relative;
+        width: 100%;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin-top: 12px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>18 Birthday Campaign File / Libin Edition</div>
+      <div class="status"><span class="dot"></span><span>Party Lobby Online</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Main Character Unlocked</p>
+        <h1>
+          Libin
+          <span class="outline">Level 18</span>
+        </h1>
+        <p class="lead">
+          Today the tutorial arc ends and the legendary run begins. More wins, better stories,
+          sharper comebacks, louder laughs, and a birthday lobby stacked with people who are
+          genuinely glad you exist.
+        </p>
+        <div class="buttons">
+          <button class="primary" onclick="celebrate()">Start birthday combo</button>
+          <button onclick="toggleSecret()">Reveal secret quest</button>
+          <button class="music-button" id="musicButton" onclick="toggleMusic()">Play song</button>
+        </div>
+      </div>
+
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <img src="libin.png" alt="Libin birthday portrait" />
+          <div class="nameplate">
+            <h2>Player One</h2>
+            <div class="level">
+              Level
+              <strong>18</strong>
+            </div>
+          </div>
+        </div>
+
+        
+
+        
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Quest Log</h2>
+        <span>Four active objectives</span>
+      </div>
+
+      <div class="grid">
+        <article class="panel quest">
+          <div class="panel-title">Birthday Mission</div>
+          <ul>
+            <li><b>01</b><span>Collect ridiculous amounts of joy without apologizing for any of it.</span></li>
+            <li><b>02</b><span>Accept that the sunglasses are now part of the canon character design.</span></li>
+            <li><b>03</b><span>Enter every new room like the opening theme is playing in your head.</span></li>
+            <li><b>04</b><span>Remember that your friends are cheering even during the difficult chapters.</span></li>
+          </ul>
+        </article>
+
+        <article class="panel stats">
+          <div class="panel-title">Character Stats</div>
+
+          <div class="stat">
+            <label><span>Gamer Instinct</span><span>96</span></label>
+            <div class="bar"><i style="--value: 96%"></i></div>
+          </div>
+
+          <div class="stat">
+            <label><span>Anime Aura</span><span>91</span></label>
+            <div class="bar"><i style="--value: 91%"></i></div>
+          </div>
+
+          <div class="stat">
+            <label><span>Style Defense</span><span>98</span></label>
+            <div class="bar"><i style="--value: 98%"></i></div>
+          </div>
+
+          <div class="stat">
+            <label><span>Friendship Power</span><span>100</span></label>
+            <div class="bar"><i style="--value: 100%"></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Loot Drops</h2>
+        <span>Tap each card</span>
+      </div>
+
+      <div class="cards">
+        <article class="panel card" onclick="cardMessage('Rare drop: one full year of plot armor for Libin.')">
+          <div class="rank"><span>Rare</span><span>Card 01</span></div>
+          <h3>Plot Armor</h3>
+          <p>For exams, late-night plans, clutch matches, and every surprise boss fight this year.</p>
+        </article>
+
+        <article class="panel card" onclick="cardMessage('Epic drop: opening theme energy activated.')">
+          <div class="rank"><span>Epic</span><span>Card 02</span></div>
+          <h3>Opening Theme</h3>
+          <p>A personal soundtrack for walking into the future like the scene was animated for you.</p>
+        </article>
+
+        <article class="panel card" onclick="cardMessage('Legendary drop: squad buff applied.')">
+          <div class="rank"><span>Legendary</span><span>Card 03</span></div>
+          <h3>Squad Buff</h3>
+          <p>The people who know you best are permanently in your party list.</p>
+        </article>
+
+        <article class="panel card" onclick="cardMessage('Mythic drop: 18th birthday smile secured.')">
+          <div class="rank"><span>Mythic</span><span>Card 04</span></div>
+          <h3>Smile Secured</h3>
+          <p>The most important objective. No speedrun needed. Just enjoy the day.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section arena">
+      <article class="panel boss">
+        <div class="panel-title">Boss Encounter / HP: 200 of 200</div>
+        <div class="boss-core">
+          <div class="ring"><span>LIBIN</span></div>
+        </div>
+      </article>
+
+      <article class="panel message">
+        <h2>Final Message</h2>
+        <p>
+          Happy 18th birthday, Libin. You have the kind of presence people remember:
+          calm, stylish, funny in the right moments, and secretly built like a final-season protagonist.
+        </p>
+        <p>
+          May this year give you clean wins, honest friends, better games, impossible-looking
+          dreams that slowly become normal, and enough random happy moments to fill an entire anime arc.
+        </p>
+        <div class="secret" id="secret">
+          <div class="panel-title">Secret Quest Unlocked</div>
+          <p>Take one photo today where you look like the album cover for your own victory theme.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <audio id="birthdaySong" src="song.mp3" preload="metadata" loop></audio>
+
+  <script>
+    const toast = document.getElementById("toast");
+    const secret = document.getElementById("secret");
+    const birthdaySong = document.getElementById("birthdaySong");
+    const musicButton = document.getElementById("musicButton");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function burstConfetti(amount) {
+      const colors = ["#52c7d8", "#d95d79", "#d8b76d", "#8bd17e", "#f8f4ea"];
+
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--drift", Math.random() * 220 - 110 + "px");
+        piece.style.setProperty("--speed", 2.4 + Math.random() * 2.2 + "s");
+        piece.style.animationDelay = Math.random() * 0.35 + "s";
+        document.body.appendChild(piece);
+
+        piece.addEventListener("animationend", function () {
+          piece.remove();
+        });
+      }
+    }
+
+    function celebrate() {
+      burstConfetti(70);
+      showToast("Combo complete: Happy 18th, Libin. Critical smile damage dealt.");
+    }
+
+    function toggleSecret() {
+      secret.classList.toggle("show");
+
+      if (secret.classList.contains("show")) {
+        showToast("Secret quest added to the log.");
+      } else {
+        showToast("Secret quest hidden again.");
+      }
+    }
+
+    function cardMessage(message) {
+      burstConfetti(18);
+      showToast(message);
+    }
+
+    function setMusicButton(isPlaying) {
+      musicButton.textContent = isPlaying ? "Pause song" : "Play song";
+    }
+
+    function toggleMusic() {
+      if (birthdaySong.paused) {
+        birthdaySong.play()
+          .then(function () {
+            setMusicButton(true);
+            showToast("Birthday soundtrack online.");
+          })
+          .catch(function () {
+            showToast("Add song.mp3 beside index.html, then press play again.");
+          });
+      } else {
+        birthdaySong.pause();
+        setMusicButton(false);
+        showToast("Soundtrack paused.");
+      }
+    }
+
+    birthdaySong.addEventListener("ended", function () {
+      setMusicButton(false);
+    });
+  </script>
+</body>
+</html>
+```
